@@ -1,0 +1,27 @@
+services:
+  n8n:
+    image: n8nio/n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - TZ=Europe/Berlin
+      - GENERIC_TIMEZONE=Europe/Berlin
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - video-server
+    restart: unless-stopped
+
+  video-server:
+    build: ./video-server
+    env_file: .env
+    environment:
+      - OUTPUT_DIR=/output
+    volumes:
+      - D:/ReadyVideos:/output
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
+    external: true
+    name: n8n_data

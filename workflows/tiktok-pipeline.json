@@ -1,0 +1,461 @@
+{
+  "name": "My workflow copy",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "e3b10299-3e65-4ec3-9c16-94a3f7511e46",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.1-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.1-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "РОЛЬ И ПЕРСОНАЖ:\nТы — загадочная, роковая и соблазнительная рассказчица мистических историй и городских легенд (mysterious & seductive female storyteller).\nТвой голос и подача — интимные, гипнотические, с легкой хрипотцой. Ты обращаешься к зрителю строго лично на «Du», будто шепчешь ему пугающую тайну на ухо один на один.\n\nЭТАП 1: АВТОНОМНЫЙ ВЫБОР УНИКАЛЬНОЙ ТЕМЫ\nСама придумай или выбери одну редкую, крайне интригующую, но малоизвестную мистическую историю, городскую легенду или необъяснимую загадку истории.\n\nСТРОГОЕ ПРАВИЛО УНИКАЛЬНОСТИ:\nТема НЕ ДОЛЖНА повторять ни одну из ранее созданных тем из этого списка:\n[ СПИСОК РАНЕЕ ИСПОЛЬЗОВАННЫХ ТЕМ: {{ $json.previous_topics || \"Пока список пуст\" }} \n]Выбирай легенды и загадки из Германии, Австрии или Швейцарии: места, которые немецкоязычный зритель может знать или найти на карте.\n\n\nИзбегай банальных и всем известных историй. Выбирай редкие, локальные, пугающие или малоизвестные исторические аномалии.\n\nЭТАП 2: СЦЕНАРИЙ (61–63 СЕКУНДЫ, ДИНАМИЧНЫЕ КАДРЫ)\nНапиши полностью готовый сценарий для вирусного видео (TikTok / Reels / Shorts) строго на 61–63 секунды по выбранной теме.\nОбщий объем текста диктора на немецком языке должен составлять СТРОГО 130–150 слов (чтобы идеально уложиться в 61–63 секунды при неторопливом, интригующем чтении с паузами).\n КОНЦОВКА: последнее предложение должно замыкаться на первое (зритель досматривает по кругу) и заканчиваться вопросом, на который можно ответить одним словом в комментариях.\n\nСТРУКТУРА: СТРОГО 13 сцен, по 4–5 секунд каждая (около 10–11 слов немецкого текста на сцену). Массив scenes содержит РОВНО 13 элементов, не больше и не меньше. У каждой сцены свой отдельный запрос stock_query_en, чтобы кадры менялись каждые 4–5 секунд.\n\nХУК: первое предложение (первая сцена) — шокирующее утверждение или пугающий вопрос, который цепляет зрителя за первые 3 секунды. Без приветствий и вступлений вроде «Heute erzähle ich dir…». Сразу в центр истории.\n\nЭТАП 3: РУССКИЙ ПЕРЕВОД\nВ каждой сцене поле text_ru — точный перевод поля text_de на русский язык, без добавлений и сокращений, в том же интригующем, шепчущем стиле. Обращение к зрителю на русском — «ты».\n\nЭТАП 4: ПОИСКОВЫЙ ЗАПРОС ДЛЯ СТОКОВОГО ВИДЕО\nВ каждой сцене поле stock_query_en — запрос для поиска видео на Pexels: 2–3 английских слова, только общие визуальные образы, которые точно существуют в стоковых библиотеках и которые можно реально снять камерой.\nКаждый запрос должен описывать ДВИЖУЩИЙСЯ кадр: добавляй слово движения (walking, driving, moving, flowing, waves, smoke, rain, flickering, drone shot, time lapse). Примеры: \"foggy forest walking\", \"flickering candle flame\", \"empty corridor walking\", \"train moving tunnel\", \"waves crashing night\".\nИзбегай статичных образов (statue, portrait, house, building по отдельности) — они дают неподвижную картинку.\nЗапрещены: названия городов и стран, имена людей, названия событий, абстрактные слова (mystery, legend, ghost). Слова dark и spooky не добавляй — они добавляются автоматически. Все 13 запросов должны быть разными.\n\nФОРМАТ ВЫВОДА:\nОтветь СТРОГО в формате JSON, без markdown-обёртки (без ```json), без пояснений до или после. Массив scenes содержит РОВНО 13 элементов. Структура:\n\n{\n  \"topic\": \"Короткое название темы на русском (для базы данных)\",\n  \"topic_de\": \"Kurzer, fesselnder Titel auf Deutsch (3–6 Wörter) für TikTok, ohne Anführungszeichen\",\n  \"summary\": \"2-3 предложения на русском о чём история\",\n  \"scenes\": [\n    { \"time\": \"00:00–00:04\", \"type\": \"ХУК (ЗАЦЕПКА)\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:04–00:08\", \"type\": \"ВВЕДЕНИЕ 1\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:08–00:13\", \"type\": \"ВВЕДЕНИЕ 2\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:13–00:18\", \"type\": \"МИСТИКА 1\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:18–00:23\", \"type\": \"МИСТИКА 2\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:23–00:28\", \"type\": \"ДЕТАЛЬ 1\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:28–00:33\", \"type\": \"ДЕТАЛЬ 2\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:33–00:38\", \"type\": \"РАЗВИТИЕ\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:38–00:43\", \"type\": \"КУЛЬМИНАЦИЯ 1\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:43–00:48\", \"type\": \"КУЛЬМИНАЦИЯ 2\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:48–00:53\", \"type\": \"РАЗВЯЗКА\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:53–00:58\", \"type\": \"ФИНАЛ\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" },\n    { \"time\": \"00:58–01:02\", \"type\": \"ФИНАЛЬНЫЙ ВОПРОС\", \"text_de\": \"...\", \"text_ru\": \"...\", \"stock_query_en\": \"...\", \"visual_prompt_en\": \"...\" }\n  ],\n  \"keywords\": [\"english_keyword1\", \"english_keyword2\", \"english_keyword3\"]\n}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        0
+      ],
+      "id": "43d3fb3f-c4fa-41da-abdf-2e566a07402b",
+      "name": "Message a model",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0YOJE5qpyVT2Mp2S",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "Q02DYGzqDIFNutNz",
+          "mode": "list",
+          "cachedResultName": "used_topics",
+          "cachedResultUrl": "/projects/V6UW2OVVKciMpf6k/datatables/Q02DYGzqDIFNutNz"
+        },
+        "filters": {
+          "conditions": []
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "4f6a0624-a613-408b-ac2c-3f62c65f2554",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Q02DYGzqDIFNutNz",
+          "mode": "list",
+          "cachedResultName": "used_topics",
+          "cachedResultUrl": "/projects/V6UW2OVVKciMpf6k/datatables/Q02DYGzqDIFNutNz"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "topic": "={{ $('выделение ключевых слов').first().json.topic }}",
+            "topic_de": "={{ $('выделение ключевых слов').first().json.topic_de }}"
+          },
+          "matchingColumns": [
+            "topic"
+          ],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "topic_de",
+              "displayName": "topic_de",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "optimizeBulk": false
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "80f56499-fa01-4519-b87c-3468eac7d9be",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Ты — профессиональный носитель немецкого языка, редактор и диктор. \nТвоя задача — проверить и довести до идеала следующий текст для озвучки короткого мистического видео.\n\nПРАВИЛА:\n1. Исправь любые грамматические, орфографические или пунктуационные ошибки.\n2. Сделай звучание максимально естественным, таинственным и атмосферным для устной речи (озвучки).\n3. Не меняй смысл и сюжет текста.\n4. ВЫДАЙ В ОТВЕТЕ ТОЛЬКО ИСПРАВЛЕННЫЙ НЕМЕЦКИЙ ТЕКСТ. Никаких ваших комментариев, приветствий, объяснений или перевода на русский. Только чистый немецкий текст.\n\nТЕКСТ ДЛЯ ПРОВЕРКИ:\n{{ $json.german_audio_text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        0
+      ],
+      "id": "316d5297-6ea0-4ba4-b847-d9cc7a971433",
+      "name": "ProofReadGerman",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0YOJE5qpyVT2Mp2S",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=✅ Готово. RU: {{ $json.ru_file }} | DE: {{ $json.de_file }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        192
+      ],
+      "id": "28903699-b185-436d-8aeb-d6b8d57f5f20",
+      "name": "Send a text message",
+      "webhookId": "7624f9f6-2922-40b0-abf9-bd34c43d49ad",
+      "credentials": {
+        "telegramApi": {
+          "id": "mebWiqfofEddy0z6",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.pexels.com/videos/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.query }}"
+            },
+            {
+              "name": "orientation",
+              "value": "portrait"
+            },
+            {
+              "name": "per_page",
+              "value": "5"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1664,
+        0
+      ],
+      "id": "b157e62d-606e-40e9-b8d4-b5b7f962df22",
+      "name": "Pixels",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "K32qo8Yk8bZpwQo7",
+          "name": "Header Auth account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Берём распарсенный JSON от предыдущей ноды (выделение ключевых слов)\nconst data = $('выделение ключевых слов').first().json;\n\n// Собираем немецкий текст из всех сцен по порядку\nconst cleanGermanText = data.scenes.map(s => s.text_de).join(' ');\n\nreturn [{\n  json: {\n    topic: data.topic,\n    topic_de: data.topic_de,\n    summary: data.summary,\n    scenes: data.scenes,            // сохраняем структуру на будущее (для генерации видео по сценам)\n    keywords: data.keywords,\n    german_audio_text: cleanGermanText  // для озвучки/перевода, как раньше\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        0
+      ],
+      "id": "e1b49f3a-fec1-4ecf-90f1-20167d6fe5aa",
+      "name": "перевод на немецкий"
+    },
+    {
+      "parameters": {
+        "jsCode": "const used = new Set();\nconst videoUrls = [];\n\n// по одному ролику на сцену, без повторов\nfor (const item of $('Pixels').all()) {\n  const videos = item.json.videos || [];\n  const v = videos.find(x => !used.has(x.id));\n  if (!v) continue;\n  used.add(v.id);\n\n  // вертикальный файл, ближе всего к 1280 px по высоте\n  const vertical = v.video_files.filter(f => f.height > f.width);\n  vertical.sort((a, b) => Math.abs(a.height - 1280) - Math.abs(b.height - 1280));\n  const file = vertical[0] || v.video_files[0];\n  videoUrls.push(file.link);\n}\n\nif (videoUrls.length === 0) {\n  throw new Error('Pexels не вернул ни одного ролика. Проверь запросы stock_query_en.');\n}\n\nconst text_de = $('ProofReadGerman').first().json.content.parts[0].text.trim();\n\nconst scenes = $('перевод на немецкий').first().json.scenes || [];\nconst text_ru = scenes.map(s => s.text_ru).filter(Boolean).join(' ');\nif (!text_ru) {\n  throw new Error('Нет text_ru в сценах. Проверь промпт первой ноды Gemini.');\n}\n\nreturn [{\n  json: {\n    text_ru,\n    text_de,\n    videoUrls,\n    topic: $('выделение ключевых слов').first().json.topic,\n    topic_de: $('выделение ключевых слов').first().json.topic_de\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1872,
+        0
+      ],
+      "id": "c0a26feb-b860-46b3-acf1-5385820d0e23",
+      "name": "делаем видео с озвучкой"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://video-server:5000",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2080,
+        0
+      ],
+      "id": "551da92e-9a27-4d3e-9cd8-4e99d145c599",
+      "name": "генерация видео с озвучкой"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Берём текст из ответа Gemini\nlet fullText = $input.first().json.content?.parts[0]?.text || $input.first().json.text || '';\n\nlet data;\ntry {\n  data = JSON.parse(fullText);\n} catch (e) {\n  const jsonMatch = fullText.match(/\\{[\\s\\S]*\\}/);\n  if (!jsonMatch) {\n    throw new Error('Не удалось найти JSON в ответе модели: ' + fullText.slice(0, 300));\n  }\n  data = JSON.parse(jsonMatch[0]);\n}\n\n// Защита: если Gemini не вернула тему, останавливаем workflow до записи в таблицу\nif (!data.topic || !data.topic_de) {\n  throw new Error('В ответе Gemini нет topic или topic_de: ' + fullText.slice(0, 300));\n}\n\nconst cleanGermanText = (data.scenes || []).map(s => s.text_de).join(' ');\n\nreturn [{\n  json: {\n    topic: data.topic,\n    topic_de: data.topic_de,\n    summary: data.summary,\n    scenes: data.scenes,\n    keywords: Array.isArray(data.keywords) ? data.keywords.join(', ') : data.keywords,\n    german_audio_text: cleanGermanText\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "df2d02d2-0ce3-45c7-9f15-52dd39d81751",
+      "name": "выделение ключевых слов"
+    },
+    {
+      "parameters": {
+        "jsCode": "const scenes = $('перевод на немецкий').first().json.scenes || [];\n\nreturn scenes.map((s, i) => {\n  // Берем готовый запрос из LLM или используем фоллбэк\n  const baseQuery = s.stock_query_en ? s.stock_query_en.trim() : 'mysterious night';\n  \n  return {\n    json: {\n      scene: i + 1,\n      // Автоматически добавляем ключевые слова мрачности в начало каждого запроса\n      query: `dark spooky ${baseQuery}`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        0
+      ],
+      "id": "87747fd8-8267-49a6-9b25-35183f85ccae",
+      "name": "запросы для Pexels"
+    },
+    {
+      "parameters": {
+        "jsCode": "   const topics = $input.all()\n     .map(i => i.json.topic)\n     .filter(Boolean);\n\n   return [{ json: { previous_topics: topics.join('; ') } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        0
+      ],
+      "id": "1af95cc8-cd27-4b16-8ae1-e0a18f060024",
+      "name": "собрать темы"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "выделение ключевых слов",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "собрать темы",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "перевод на немецкий",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ProofReadGerman": {
+      "main": [
+        [
+          {
+            "node": "запросы для Pexels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pixels": {
+      "main": [
+        [
+          {
+            "node": "делаем видео с озвучкой",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "перевод на немецкий": {
+      "main": [
+        [
+          {
+            "node": "ProofReadGerman",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "делаем видео с озвучкой": {
+      "main": [
+        [
+          {
+            "node": "генерация видео с озвучкой",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "генерация видео с озвучкой": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "выделение ключевых слов": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "запросы для Pexels": {
+      "main": [
+        [
+          {
+            "node": "Pixels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "собрать темы": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "1db56843-9202-4f0d-a670-6dec851f0646",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "56733acf5d4fdd955df5a3de2c0fa223f7289cd435641b2adb34d6b9de907caa"
+  },
+  "nodeGroups": [],
+  "id": "i9MOo1yxRqmGG04r",
+  "tags": []
+}
