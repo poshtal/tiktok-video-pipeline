@@ -39,3 +39,4 @@ n8n, Docker Compose, Python, Gemini API, Pexels API, edge-tts, FFmpeg, Telegram 
 Finished videos are saved to the folder mounted as `/output`
 (`D:/ReadyVideos` in `docker-compose.yml`, change it for your machine).
 Optional background music: put mp3 files into `<output>/music`.
+# tiktok-video-pipeline
